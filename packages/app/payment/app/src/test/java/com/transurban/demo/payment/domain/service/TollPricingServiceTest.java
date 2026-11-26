@@ -23,6 +23,7 @@ class TollPricingServiceTest {
 
   @ParameterizedTest(name = "base={0}, class={1}, hour={2}, trips={3} -> expected toll={4}")
   @CsvSource({
+    "10.00, UNICYCLE,         14,  1,  5.00",
     "10.00, CAR,              6,  5, 10.00",
     "10.00, CAR,              7,  5, 12.50",
     "10.00, CAR,              9,  5, 12.50",
@@ -30,6 +31,7 @@ class TollPricingServiceTest {
     "10.00, LIGHT_COMMERCIAL, 8, 19, 17.50",
     "10.00, LIGHT_COMMERCIAL, 8, 20, 14.88",
     "10.00, HEAVY_VEHICLE,    5, 20, 25.50",
+    "10.00, CLOWN_CAR,       14,  1, 50.00",
     "25.00, HEAVY_VEHICLE,    8, 25, 67.50"
   })
   @DisplayName(
