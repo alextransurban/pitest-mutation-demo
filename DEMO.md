@@ -181,13 +181,35 @@ Work through these 5 short talking points at a comfortable pace while the agent 
 
 ---
 
-#### Talking Point 5: What Even a 100% Mutation Score Cannot See
+#### Talking Point 5: What Even a 100% Mutation Score Cannot See (Pitest's Blind Spots)
 **DO:** Open [`.agents/skills/mutation-testing/references/gotchas.md`](.agents/skills/mutation-testing/references/gotchas.md).
 
 **SAY:**
-- *"Finally, `gotchas.md` teaches the agent where Pitest itself has blind spots:"*
-  - *"For example, look at `Math.min(rawDiscountCents, MAX_LOYALTY_DISCOUNT_CENTS)` on line 35 of `TollPricingService`. Pitest doesn't mutate the constant `1000` ($10.00). If all your test inputs have discounts under $10, Pitest won't complain — so the skill tells the agent to manually check that a test hits and exceeds the cap."*
-  - *"It also reminds the agent that Pitest doesn't mutate inside SQL strings or HTTP header literals, and requires a 1-sentence callout at the end of the report on what the score cannot see."*
+- *"Finally, `gotchas.md` teaches the agent that even a **100% Pitest score** has blind spots. There are 4 big ones:"*
+
+1. **Blind Spot 1 — Caps and constants that are never reached (`Math.min`):**
+   - *"Look at [`TollPricingService.java` line 35](packages/app/payment/app/src/main/java/com/transurban/demo/payment/domain/service/TollPricingService.java#L35):"*
+     ```java
+     int cappedDiscountCents = Math.min(rawDiscountCents, MAX_LOYALTY_DISCOUNT_CENTS); // capped at $10.00
+     ```
+   - *"Pitest does **not** change the number `1000` ($10.00), and it doesn't remove `Math.min`."*
+   - *"If all of your tests only use small tolls where the discount is $3.00, `Math.min` never kicks in — yet Pitest still gives that line a **100% score**!"*
+   - *"So `gotchas.md` tells the agent: whenever you see a cap or limit, manually write a test that goes **over** the cap (like a $75 heavy vehicle trip where 15% would be $11.25, proving it gets capped at $10.00)."*
+
+2. **Blind Spot 2 — Inside SQL queries, URLs, and String literals:**
+   - *"Pitest will replace an entire returned String with `""` (empty string), but it **never changes the text inside a string**."*
+   - *"For example, in a database query or REST call:"*
+     ```java
+     String sql = "SELECT * FROM payments WHERE status = 'ACTIVE'";
+     ```
+   - *"Pitest won't mutate `'ACTIVE'` or test if your `WHERE` clause is right. So a 100% unit mutation score never replaces integration or contract tests."*
+
+3. **Blind Spot 3 — Code we forgot to write (Missing business rules):**
+   - *"Pitest can only mutate code that **exists**. If a requirement says 'emergency vehicles ride free' or 'reject negative tolls' and we forgot to write that `if` statement, Pitest has nothing to mutate."*
+
+4. **Blind Spot 4 — Pitest cannot ignore a single line:**
+   - *"In Pitest, you can't put an ignore comment on one line. If you exclude an equivalent mutant in Gradle, you have to exclude the **entire method** — which blinds Pitest to real bugs in that same method."*
+   - *"That's why our skill tells the agent: once the Judge verifies an equivalent mutant, **leave it in the report** instead of excluding the method, and always end the report with one sentence explaining what the score cannot see."*
 
 ---
 
