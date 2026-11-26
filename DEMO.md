@@ -94,7 +94,31 @@ open packages/app/payment/app/build/reports/pitest/index.html
 - *"So we built a `mutation-testing` skill with guardrails:"*
   1. *"First, it reads our **testing standards** so it writes clean `@ParameterizedTest`s and uses real domain services instead of mocking them."*
   2. *"Second, it runs our `baseline.sh` and `mutation-testing.sh` helper scripts to find all surviving mutants and rank them by business risk."*
-  3. *"Third, sometimes a mutant **cannot** be killed — what's called an **equivalent mutant** (where the changed code behaves identically to the original). Our skill forbids the agent from lazily calling a mutant 'equivalent' on its own. It has to spawn a **separate Judge subagent** whose only job is to try to break that claim."*
+  3. *"Third, sometimes a mutant **cannot** be killed — what's called an **equivalent mutant** (where Pitest changes the code, but the behavior is 100% identical)."*
+
+#### Quick Example: What is an Equivalent Mutant?
+
+**SAY:**
+- *"What does an equivalent mutant look like? Imagine a standard loop:"*
+  ```java
+  // Original:
+  for (int i = 0; i < 10; i++)
+
+  // Pitest Mutant (< changed to !=):
+  for (int i = 0; i != 10; i++)
+  ```
+- *"Because `i` starts at `0` and goes up by `1`, `i < 10` and `i != 10` do the exact same thing. No test input can ever make them behave differently!"*
+- *"We have one right here in [`TollPricingService.java` (line 42–46)](packages/app/payment/app/src/main/java/com/transurban/demo/payment/domain/service/TollPricingService.java#L42-L46):"*
+  ```java
+  if (trimmed.startsWith("TU-")) {
+    int dashIndex = trimmed.indexOf('-');
+    if (dashIndex > 0) {          // <-- Pitest mutates '> 0' to '>= 0'
+      return trimmed.substring(dashIndex + 1);
+    }
+  }
+  ```
+- *"Because we already checked `trimmed.startsWith("TU-")`, the dash `-` is **always at index 2**. It can never be `0`! So `dashIndex > 0` and `dashIndex >= 0` always return `true`."*
+- *"Why does this matter for AI? A lazy AI agent will claim any hard mutant is 'equivalent' just to finish early. So our skill forbids the main agent from deciding that — it has to spawn a **fresh Judge subagent** whose only job is to try to prove the main agent wrong."*
 
 ---
 
