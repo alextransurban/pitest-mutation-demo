@@ -44,6 +44,18 @@ class TollPricingServiceTest {
   }
 
   @Test
+  @DisplayName("Should support novelty vehicle classes (unicycle and clown car)")
+  void shouldSupportNoveltyVehicleClasses() {
+    var unicycleTrip =
+        new TollTrip("TU-103", new BigDecimal("10.00"), VehicleClass.UNICYCLE, 12, 1);
+    var clownCarTrip =
+        new TollTrip("TU-104", new BigDecimal("10.00"), VehicleClass.CLOWN_CAR, 12, 1);
+
+    assertThat(service.calculateToll(unicycleTrip)).isNotNull();
+    assertThat(service.calculateToll(clownCarTrip)).isNotNull();
+  }
+
+  @Test
   @DisplayName("Should normalize TU- prefixed and plain tag IDs")
   void shouldNormalizeTagIds() {
     assertThat(service.normalizeTagId(" tu-98765 ")).isEqualTo("98765");

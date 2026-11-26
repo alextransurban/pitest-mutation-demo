@@ -59,11 +59,14 @@ public class TollPricingService {
   }
 
   private int multiplierPercentFor(VehicleClass vehicleClass) {
-    // Car = 1.0x (100%), Light Commercial = 1.5x (150%), Heavy Vehicle = 3.0x (300%)
+    // Unicycle = 0.5x (50%), Car = 1.0x (100%), Light Commercial = 1.5x (150%),
+    // Heavy Vehicle = 3.0x (300%), Clown Car = 5.0x (500%)
     return switch (vehicleClass) {
+      case UNICYCLE -> 50;
       case CAR -> 100;
       case LIGHT_COMMERCIAL -> 150;
       case HEAVY_VEHICLE -> 300;
+      case CLOWN_CAR -> 500;
     };
   }
 }
