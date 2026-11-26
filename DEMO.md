@@ -185,7 +185,7 @@ Work through these 5 short talking points at a comfortable pace while the agent 
 **DO:** Open [`.agents/skills/mutation-testing/references/gotchas.md`](.agents/skills/mutation-testing/references/gotchas.md).
 
 **SAY:**
-- *"Finally, `gotchas.md` teaches the agent that even a **100% Pitest score** has blind spots. There are 4 big ones:"*
+- *"Finally, `gotchas.md` teaches the agent that even a **100% Pitest score** has blind spots. There are 2 big ones:"*
 
 1. **Blind Spot 1 — Caps and constants that are never reached (`Math.min`):**
    - *"Look at [`TollPricingService.java` line 35](packages/app/payment/app/src/main/java/com/transurban/demo/payment/domain/service/TollPricingService.java#L35):"*
@@ -203,13 +203,6 @@ Work through these 5 short talking points at a comfortable pace while the agent 
      String sql = "SELECT * FROM payments WHERE status = 'ACTIVE'";
      ```
    - *"Pitest won't mutate `'ACTIVE'` or test if your `WHERE` clause is right. So a 100% unit mutation score never replaces integration or contract tests."*
-
-3. **Blind Spot 3 — Code we forgot to write (Missing business rules):**
-   - *"Pitest can only mutate code that **exists**. If a requirement says 'emergency vehicles ride free' or 'reject negative tolls' and we forgot to write that `if` statement, Pitest has nothing to mutate."*
-
-4. **Blind Spot 4 — Pitest cannot ignore a single line:**
-   - *"In Pitest, you can't put an ignore comment on one line. If you exclude an equivalent mutant in Gradle, you have to exclude the **entire method** — which blinds Pitest to real bugs in that same method."*
-   - *"That's why our skill tells the agent: once the Judge verifies an equivalent mutant, **leave it in the report** instead of excluding the method, and always end the report with one sentence explaining what the score cannot see."*
 
 ---
 
