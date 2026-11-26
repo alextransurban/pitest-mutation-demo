@@ -21,6 +21,12 @@ Open these 2 files in your editor so their tabs are ready:
 1. [`TollPricingService.java`](packages/app/payment/app/src/main/java/com/transurban/demo/payment/domain/service/TollPricingService.java)
 2. [`ProcessTollPaymentUseCase.java`](packages/app/payment/app/src/main/java/com/transurban/demo/payment/application/usecase/ProcessTollPaymentUseCase.java)
 
+Open a new browser window with the **Pitest** ([https://pitest.org](https://pitest.org/)) and **ArcMutate** ([https://www.arcmutate.com](https://www.arcmutate.com/)) websites:
+
+```bash
+open -na "Google Chrome" --args --new-window "https://pitest.org/" "https://www.arcmutate.com/"
+```
+
 ---
 
 ## Part 1: The Problem ("100% Coverage Can Lie")
