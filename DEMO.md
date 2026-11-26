@@ -21,11 +21,26 @@ Open these 2 files in your editor so their tabs are ready:
 1. [`TollPricingService.java`](packages/app/payment/app/src/main/java/com/transurban/demo/payment/domain/service/TollPricingService.java)
 2. [`ProcessTollPaymentUseCase.java`](packages/app/payment/app/src/main/java/com/transurban/demo/payment/application/usecase/ProcessTollPaymentUseCase.java)
 
-Open a new browser window with the **Pitest** ([https://pitest.org](https://pitest.org/)) and **ArcMutate** ([https://www.arcmutate.com](https://www.arcmutate.com/)) websites:
+Open a new browser window with the **Demo Infographic** ([`docs/infographic.html`](docs/infographic.html)), **Pitest** ([https://pitest.org](https://pitest.org/)), and **ArcMutate** ([https://www.arcmutate.com](https://www.arcmutate.com/)):
 
 ```bash
-open -na "Google Chrome" --args --new-window "https://pitest.org/" "https://www.arcmutate.com/"
+open -na "Google Chrome" --args --new-window \
+  "/Users/apoulsen/Dev/pitest-mutation-demo/docs/infographic.html" \
+  "https://pitest.org/" \
+  "https://www.arcmutate.com/"
 ```
+
+---
+
+## Part 0: Opening Context — Why Does This Matter Right Now? (1 minute)
+
+**DO:** Show **Tab 1 (`1. Why Now?`)** of [`docs/infographic.html`](docs/infographic.html) in your browser.
+
+**SAY:**
+- *"Before we jump into the code, why are we talking about mutation testing right now?"*
+- *"1. **AI is writing more of our code and tests:** We're all using AI agents to write features and unit tests 10x faster. That's great for speed — but when the **same AI** writes both the production code and the unit test, who checks that the test actually works?"*
+- *"2. **100% Line Coverage is easily fooled:** Traditional coverage tools like JaCoCo only check if a line of code **ran**. AI agents love writing 'happy-path' tests that run every line to hit 100% coverage, but only assert `result != null`."*
+- *"3. **Confidence in AI-generated code:** Mutation testing closes that gap. It automatically injects small bugs into our code to prove our unit tests **actually fail** when the business logic breaks."*
 
 ---
 
@@ -216,6 +231,32 @@ Work through these 5 short talking points at a comfortable pace while the agent 
   - *"11 real bugs were killed by new `@ParameterizedTest`s and by un-mocking `TollPricingService`."*
   - *"The 1 remaining survivor on `TollPricingService.java:54` was sent to the independent Judge subagent, which returned `VERDICT: STANDS`."*
   - *"And per Step 8, instead of blindly excluding the whole `normalizeTagId` method, the agent asks us if we want to accept that 1 standing claim in the report."*
+
+---
+
+## Part 4: Wrapping Up — Other Languages, CI Gates & How We Use It (1–2 minutes)
+
+**DO:** Switch back to your browser and click **Tab 2 (`2. Ecosystem, CI Gates & Rollout`)** (or press the Right Arrow key `→`) on [`docs/infographic.html`](docs/infographic.html).
+
+**SAY:**
+- *"To wrap up — how does this fit beyond Java, and how do we actually use it day-to-day?"*
+
+1. **Support in Other Languages:**
+   - *"Mutation testing isn't just for Java:"*
+     - *"In **Java & Kotlin**, we use **Pitest** (and **ArcMutate** for advanced Spring/Kotlin & PR integrations)."*
+     - *"In **TypeScript & JavaScript** (like our AWS CDK infra, Node Lambdas, and React apps), the standard tool is **StrykerJS**."*
+     - *"In **Python**, there is **mutmut** and **Cosmic Ray**; in **Go**, **Gremlins**; and in **.NET**, **Stryker.NET**."*
+     - *"The exact same agent skill pattern we showed today works across all of them."*
+
+2. **CI Plugins & PR Gates (Keeping Builds Fast):**
+   - *"A common question is: 'Doesn't mutation testing slow down CI?' Only if you mutate the entire repository on every push — which you should **never** do."*
+   - *"Instead, we keep `:pitest` separate from `./gradlew check` and run it **incrementally on PR diffs**:"*
+     - *"With Pitest's `-PpitestTargetClasses` (or **ArcMutate's Git/PR plugin** and Stryker's `--incremental` mode), CI only mutates the classes or lines modified in that PR — which takes just a few seconds and can even post surviving mutants as inline PR comments."*
+
+3. **How We Use It Day-to-Day:**
+   - *"First, **in our local AI workflow**: right after an AI agent writes a feature or unit tests, run the `mutation-testing` skill on the classes you touched before opening a PR."*
+   - *"Second, **focus on high-blast-radius code**: we don't need to boil the ocean on legacy boilerplate or DTOs. Use it where bugs hurt most — money math, pricing rules, auth checks, and state transitions."*
+   - *"Third, **as a PR confidence gate**: proving that new code and AI-written tests actually catch bugs before we merge."*
 
 ---
 
