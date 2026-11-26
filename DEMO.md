@@ -80,10 +80,10 @@ open packages/app/payment/app/build/reports/pitest/index.html
 - *"If all unit tests still pass even when the code is broken, the mutant **Survived** (red). Every red line here is a real bug that our '100%-covered' tests completely missed."*
 
 **SAY (Point to 3 easy examples in the red report):**
-1. **Line 24 (`TollPricingService.java`) — Math flipped (`+` became `-`):**
-   - *"On line 24, Pitest changed `+ $2.50` peak surcharge to `- $2.50` — giving peak-hour drivers a discount instead of a surcharge! Why did the test pass? Because the test only checked that the toll was 'greater than $10', instead of checking the exact price."*
-2. **Line 30 (`TollPricingService.java`) — Discount added instead of subtracted (`-` became `+`):**
-   - *"On line 30, Pitest changed `- discount` to `+ discount` — charging loyal drivers 15% extra! And every boundary (`7am`, `9am`, `20 trips`) is red because the tests only checked middle numbers like 8am and 25 trips."*
+1. **Line 29 (`TollPricingService.java`) — Math flipped (`+` became `-`):**
+   - *"On line 29, Pitest changed `+ $2.50` peak surcharge to `- $2.50` — giving peak-hour drivers a discount instead of a surcharge! Why did the test pass? Because the test only checked that the toll was 'greater than $10', instead of checking the exact price."*
+2. **Line 36 (`TollPricingService.java`) — Discount added instead of subtracted (`-` became `+`):**
+   - *"On line 36, Pitest changed `- discount` to `+ discount` — charging loyal drivers 15% extra! And every boundary (`7am`, `9am`, `20 trips`) is red because the tests only checked middle numbers like 8am and 25 trips."*
 3. **Line 41 (`ProcessTollPaymentUseCase.java`) — Audit call deleted:**
    - *"In our use case, Pitest completely **deleted** the `$50` compliance audit call on line 41, and the tests still passed! Why? Because the test mocked the pricing service and only asserted `receipt != null`."*
 
@@ -165,7 +165,7 @@ Work through these 5 short talking points at a comfortable pace while the agent 
   for (int i = 0; i != 10; i++)
   ```
   *"Because `i` starts at `0` and goes up by `1`, `i < 10` and `i != 10` do the exact same thing. No test can ever make one fail while the other passes!"*
-- *"We have one right here in [`TollPricingService.java` (lines 42–46)](packages/app/payment/app/src/main/java/com/transurban/demo/payment/domain/service/TollPricingService.java#L42-L46):"*
+- *"We have one right here in [`TollPricingService.java` (lines 52–57)](packages/app/payment/app/src/main/java/com/transurban/demo/payment/domain/service/TollPricingService.java#L52-L57):"*
   ```java
   if (trimmed.startsWith("TU-")) {
     int dashIndex = trimmed.indexOf('-');
@@ -186,7 +186,7 @@ Work through these 5 short talking points at a comfortable pace while the agent 
 
 **SAY:**
 - *"Finally, `gotchas.md` teaches the agent where Pitest itself has blind spots:"*
-  - *"For example, look at `Math.min(rawDiscountCents, MAX_LOYALTY_DISCOUNT_CENTS)` on line 29 of `TollPricingService`. Pitest doesn't mutate the constant `1000` ($10.00). If all your test inputs have discounts under $10, Pitest won't complain — so the skill tells the agent to manually check that a test hits and exceeds the cap."*
+  - *"For example, look at `Math.min(rawDiscountCents, MAX_LOYALTY_DISCOUNT_CENTS)` on line 35 of `TollPricingService`. Pitest doesn't mutate the constant `1000` ($10.00). If all your test inputs have discounts under $10, Pitest won't complain — so the skill tells the agent to manually check that a test hits and exceeds the cap."*
   - *"It also reminds the agent that Pitest doesn't mutate inside SQL strings or HTTP header literals, and requires a 1-sentence callout at the end of the report on what the score cannot see."*
 
 ---
@@ -199,7 +199,7 @@ Work through these 5 short talking points at a comfortable pace while the agent 
 - *"Now look at the agent's final report:"*
   - *"Our Pitest score jumped from **55.6% (15/27)** to **96.3% (26/27)**."*
   - *"11 real bugs were killed by new `@ParameterizedTest`s and by un-mocking `TollPricingService`."*
-  - *"The 1 remaining survivor on `TollPricingService.java:44` was sent to the independent Judge subagent, which returned `VERDICT: STANDS`."*
+  - *"The 1 remaining survivor on `TollPricingService.java:54` was sent to the independent Judge subagent, which returned `VERDICT: STANDS`."*
   - *"And per Step 8, instead of blindly excluding the whole `normalizeTagId` method, the agent asks us if we want to accept that 1 standing claim in the report."*
 
 ---
