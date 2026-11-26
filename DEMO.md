@@ -84,8 +84,8 @@ open packages/app/payment/app/build/reports/pitest/index.html
    - *"On line 29, Pitest changed `+ $2.50` peak surcharge to `- $2.50` — giving peak-hour drivers a discount instead of a surcharge! Why did the test pass? Because the test only checked that the toll was 'greater than $10', instead of checking the exact price."*
 2. **Line 36 (`TollPricingService.java`) — Discount added instead of subtracted (`-` became `+`):**
    - *"On line 36, Pitest changed `- discount` to `+ discount` — charging loyal drivers 15% extra! And every boundary (`7am`, `9am`, `20 trips`) is red because the tests only checked middle numbers like 8am and 25 trips."*
-3. **Line 41 (`ProcessTollPaymentUseCase.java`) — Audit call deleted:**
-   - *"In our use case, Pitest completely **deleted** the `$50` compliance audit call on line 41, and the tests still passed! Why? Because the test mocked the pricing service and only asserted `receipt != null`."*
+3. **Line 46 (`ProcessTollPaymentUseCase.java`) — Audit call deleted:**
+   - *"In our use case, Pitest completely **deleted** the `$50` compliance audit call on line 46, and the tests still passed! Why? Because the test mocked the pricing service and only asserted `receipt != null`."*
 
 ---
 
