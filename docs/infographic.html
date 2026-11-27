@@ -242,9 +242,10 @@
       <button class="nav-link active" onclick="showSlide(0)">1. Context</button>
       <button class="nav-link" onclick="showSlide(1)">2. Coverage vs. Mutation</button>
       <button class="nav-link" onclick="showSlide(2)">3. How Pitest Works</button>
-      <button class="nav-link" onclick="showSlide(3)">4. Languages</button>
-      <button class="nav-link" onclick="showSlide(4)">5. CI &amp; PRs</button>
-      <button class="nav-link" onclick="showSlide(5)">6. Workflow</button>
+      <button class="nav-link" onclick="showSlide(3)">4. Demo</button>
+      <button class="nav-link" onclick="showSlide(4)">5. Languages</button>
+      <button class="nav-link" onclick="showSlide(5)">6. CI &amp; PRs</button>
+      <button class="nav-link" onclick="showSlide(6)">7. Workflow</button>
     </nav>
   </header>
 
@@ -335,9 +336,16 @@
       </div>
     </section>
 
-    <!-- SLIDE 4 -->
+    <!-- SLIDE 4: DEMO -->
     <section class="slide">
-      <div class="kicker">04 / Ecosystem</div>
+      <div class="kicker">04 / Live Walkthrough</div>
+      <h1>Demonstration</h1>
+      <p class="lead">100% JaCoCo line coverage vs. Pitest mutation analysis, followed by the <code>mutation-testing</code> agent skill.</p>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide">
+      <div class="kicker">05 / Ecosystem</div>
       <h1>Mutation testing across languages</h1>
       <p class="lead">The same concept — and the same agent skill workflow — applies across our stack.</p>
 
@@ -374,9 +382,9 @@
       </table>
     </section>
 
-    <!-- SLIDE 5 -->
+    <!-- SLIDE 6 -->
     <section class="slide">
-      <div class="kicker">05 / CI &amp; Pull Requests</div>
+      <div class="kicker">06 / CI &amp; Pull Requests</div>
       <h1>Running in CI without slowing builds</h1>
       <p class="lead">Never mutate the entire repository on every push. Scope mutation runs to what changed.</p>
 
@@ -399,9 +407,9 @@
       </div>
     </section>
 
-    <!-- SLIDE 6 -->
+    <!-- SLIDE 7 -->
     <section class="slide">
-      <div class="kicker">06 / Adoption</div>
+      <div class="kicker">07 / Adoption</div>
       <h1>How we use it</h1>
       <p class="lead">Combine fast scoped Pitest runs with the <code>mutation-testing</code> skill.</p>
 
@@ -426,7 +434,7 @@
   </main>
 
   <footer>
-    <span id="counter">01 / 06</span>
+    <span id="counter">01 / 07</span>
     <span>Use &larr; and &rarr; arrow keys to navigate</span>
   </footer>
 

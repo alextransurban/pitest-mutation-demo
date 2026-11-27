@@ -238,19 +238,19 @@ Work through these 5 short talking points at a comfortable pace while the agent 
 
 ## Part 4: Wrapping Up — Other Languages, CI Gates & How We Use It (1–2 minutes)
 
-**DO:** Switch back to [`docs/infographic.html`](docs/infographic.html) in your browser and step through **Slides 4, 5, and 6** using the Right Arrow key (`→`):
+**DO:** Switch back to [`docs/infographic.html`](docs/infographic.html) in your browser and step through **Slides 5, 6, and 7** using the Right Arrow key (`→`):
 
-- **Slide 4 — Mutation Testing Across Languages:**
+- **Slide 5 — Mutation Testing Across Languages:**
   - *"Mutation testing isn't just for Java:"*
     - *"In **Java & Kotlin**, we use **Pitest** (and **ArcMutate**)."*
     - *"In **TypeScript & JavaScript** (like our AWS CDK infra, Node Lambdas, and React apps), the standard tool is **StrykerJS**."*
     - *"In **Python**, there is **mutmut**; in **Go**, **Gremlins**; and in **.NET**, **Stryker.NET** — and this exact same AI skill pattern works across all of them."*
 
-- **Slide 5 — Fast CI Feedback Without Slowing Builds (press `→`):**
+- **Slide 6 — Fast CI Feedback Without Slowing Builds (press `→`):**
   - *"A common question is: 'Doesn't mutation testing slow down CI?' Only if you mutate the whole repo on every push — which you should **never** do."*
   - *"Instead, we keep `:pitest` separate from `./gradlew check` and only mutate **what changed in the PR** — using `-PpitestTargetClasses` or **ArcMutate's Git/PR plugin**, which mutates only the modified diff lines in a few seconds and posts inline PR comments."*
 
-- **Slide 6 — How We Use It Day-to-Day (press `→`):**
+- **Slide 7 — How We Use It Day-to-Day (press `→`):**
   - *"1. **Locally with AI:** Right after an AI agent writes code or tests, run the `mutation-testing` skill on the classes you touched before opening a PR."*
   - *"2. **On High-Risk Code:** Skip DTOs and boilerplate — target money math, pricing rules, auth checks, and state transitions."*
   - *"3. **As a PR Gate:** Give reviewers and CI provable confidence that new tests actually catch bugs."*
