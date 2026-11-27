@@ -129,52 +129,55 @@ Run mutation testing on :payment and kill any surviving mutants
 
 ---
 
-### Step 5 — Walk through the skill while it runs (2–3 minutes)
+### Step 5 — Walk through `SKILL.md` top-to-bottom while it runs (2–3 minutes)
 
-Work through these 5 short talking points at a comfortable pace while the agent runs:
+**DO:** Open [`.agents/skills/mutation-testing/SKILL.md`](.agents/skills/mutation-testing/SKILL.md) in your editor and simply scroll down from top to bottom as you talk through its steps:
 
-#### Talking Point 1: Why not just ask AI to "run Pitest"? (The Cheating Problem)
-**DO:** Open [`.agents/skills/mutation-testing/SKILL.md`](.agents/skills/mutation-testing/SKILL.md).
-
+#### 1. Skill Step 1 — Read the testing standards (`SKILL.md` line 13)
 **SAY:**
-- *"Why did we need a dedicated skill instead of a one-line prompt?"*
-- *"Without strict guardrails, if you tell an AI agent 'get 100% mutation score', it will **game the score**:"*
-  - *"It might add hard classes to Gradle exclusions (`excludedClasses`)."*
-  - *"It might change production code just to make a mutant disappear."*
-  - *"Or it will write meaningless tests that assert implementation details instead of business outcomes."*
-- *"Look at the **Gotchas** section at the bottom of `SKILL.md`: production code is strictly read-only, exclusions are forbidden without human approval, and every test must protect a real business outcome."*
+- *"Let's walk straight down `SKILL.md` to see what the agent is doing right now."*
+- *"In **Step 1**, before touching any test, it has to read [`docs/guidelines/testing-standards.md`](docs/guidelines/testing-standards.md)."*
+- *"That's how it knows our two biggest house rules: never mock a domain service that holds decision logic (replace `@Mock TollPricingService` with the real service over mocked ports), and use `@ParameterizedTest` instead of copy-pasting test methods."*
 
 ---
 
-#### Talking Point 2: Fast, Token-Friendly Scripts (`baseline.sh` & `mutation-testing.sh`)
-**DO:** Open [`.agents/skills/mutation-testing/scripts/mutation-testing.sh`](.agents/skills/mutation-testing/scripts/mutation-testing.sh).
-
+#### 2. Skill Step 2 — Scope the run (`SKILL.md` line 17)
 **SAY:**
-- *"The skill uses two shell scripts so the agent doesn't waste time or context window tokens:"*
-  1. *"`baseline.sh` runs the unit tests **twice** before doing anything else. If a test is already broken or flaky,Pitest results are meaningless — so the skill stops immediately."*
-  2. *"`mutation-testing.sh` scopes Pitest to **only** the target class (`-PpitestTargetClasses`) so it finishes in 2 seconds instead of running the whole repo."*
-  3. *"Then a tiny inline Python parser reads `mutations.xml`, prints only the surviving mutants in a compact summary, and automatically deletes the `build/reports/pitest` folder so our git working tree stays clean."*
+- *"In **Step 2**, the skill tells the agent to **never** run Pitest across the whole repository."*
+- *"Instead, it scopes the run to one module (`:payment`) and the specific target classes (`-PpitestTargetClasses`), so each Pitest run finishes in ~2 seconds."*
 
 ---
 
-#### Talking Point 3: Enforcing Our Testing Standards (Not AI Slop)
-**DO:** Open [`docs/guidelines/testing-standards.md`](docs/guidelines/testing-standards.md).
-
+#### 3. Skill Step 3 — Verify a green, non-flaky baseline (`SKILL.md` line 23)
 **SAY:**
-- *"Step 1 of the skill forces the agent to read our team's `testing-standards.md` before writing a single line of test code."*
-- *"Then in Step 5, for every surviving mutant, the agent has to write **one plain-English sentence** stating a concrete input and the wrong business output it causes — and rank them by blast radius (money math first, logging last)."*
-- *"When it writes tests in Step 6, it follows two key rules from our standards:"*
-  - *"It collapses boundary checks (like 6am, 7am, 9am, 10am) into clean `@ParameterizedTest`s instead of copy-pasting 10 test methods."*
-  - *"And in `ProcessTollPaymentUseCaseTest`, it deletes `@Mock private TollPricingService` and wires up the **real** `TollPricingService` over mocked outbound ports."*
+- *"In **Step 3**, it runs [`scripts/baseline.sh`](.agents/skills/mutation-testing/scripts/baseline.sh), which executes the unit tests **twice** with `--rerun-tasks`."*
+- *"Why twice? Because if an existing test is already failing or flaky, mutation testing results are meaningless. If either run fails, the skill stops immediately (`BLOCKED`) and forbids the agent from skipping tests just to get a score."*
 
 ---
 
-#### Talking Point 4: Equivalent Mutants & The "Judge" Subagent
-**DO:** Open [`.agents/skills/mutation-testing/references/judge.md`](.agents/skills/mutation-testing/references/judge.md).
+#### 4. Skill Step 4 — Run Pitest & parse `mutations.xml` (`SKILL.md` line 28)
+*(Optional: click briefly on [`.agents/skills/mutation-testing/scripts/mutation-testing.sh`](.agents/skills/mutation-testing/scripts/mutation-testing.sh))*
 
 **SAY:**
-- *"Sometimes, Pitest creates a mutant that **cannot** be killed by any test — called an **equivalent mutant** (where the mutated code behaves 100% identically to the original)."*
-- *"Here is a simple 1-line example of an equivalent mutant:"*
+- *"In **Step 4**, it runs [`scripts/mutation-testing.sh`](.agents/skills/mutation-testing/scripts/mutation-testing.sh)."*
+- *"Instead of dumping a huge HTML or XML file into the LLM's context window, a small inline Python script parses `mutations.xml`, prints only the `SURVIVED` and `NO_COVERAGE` mutants, and deletes `build/reports/pitest/` so our git working tree stays clean."*
+
+---
+
+#### 5. Skill Step 5 — Explain and rank every survivor (`SKILL.md` line 34)
+**SAY:**
+- *"In **Step 5**, before writing any code, the agent has to read the source line for every survivor and state in **one sentence**: what changed, and **one concrete input with the wrong business output it allows**."*
+- *"Then it ranks them by business blast radius: payment amounts and persistence first, validation boundaries next, logging last."*
+
+---
+
+#### 6. Skill Step 6 & 7 — Kill or Claim, and the "Judge" Subagent (`SKILL.md` lines 41–57)
+*(Optional: click briefly on [`.agents/skills/mutation-testing/references/judge.md`](.agents/skills/mutation-testing/references/judge.md))*
+
+**SAY:**
+- *"In **Step 6**, for every real bug, the agent writes an outcome-focused unit test and re-runs `mutation-testing.sh` to confirm the mutant is killed."*
+- *"But sometimes a mutant **cannot** be killed — what's called an **equivalent mutant** (where Pitest changes the bytecode, but the behavior is 100% identical)."*
+- *"For example, imagine a standard loop:"*
   ```java
   // Original:
   for (int i = 0; i < 10; i++)
@@ -182,7 +185,7 @@ Work through these 5 short talking points at a comfortable pace while the agent 
   // Pitest Mutant (< changed to !=):
   for (int i = 0; i != 10; i++)
   ```
-  *"Because `i` starts at `0` and goes up by `1`, `i < 10` and `i != 10` do the exact same thing. No test can ever make one fail while the other passes!"*
+  *"Because `i` starts at `0` and goes up by `1`, `i < 10` and `i != 10` do the exact same thing. No test input can ever tell them apart!"*
 - *"We have one right here in [`TollPricingService.java` (lines 52–57)](packages/app/payment/app/src/main/java/com/transurban/demo/payment/domain/service/TollPricingService.java#L52-L57):"*
   ```java
   if (trimmed.startsWith("TU-")) {
@@ -193,34 +196,28 @@ Work through these 5 short talking points at a comfortable pace while the agent 
   }
   ```
   *"Because we already checked `trimmed.startsWith("TU-")`, the dash `-` is **always at index 2**. It can never be `0`! So `> 0` and `>= 0` always do the exact same thing."*
-- *"Here's the problem with AI: when an AI agent gets stuck on a hard mutant, it loves to lazily declare 'Oh, that's an equivalent mutant!' just to finish its task."*
-- *"So in Step 6 & 7, **the main agent is not allowed to declare a mutant equivalent**. Instead, it has to write a claim and spawn a **fresh Judge subagent** using `judge.md`."*
-- *"The Judge subagent starts with a clean slate — it doesn't see the main agent's excuses. Its **only** job is to prove the main agent wrong by finding an input that kills the mutant (`VERDICT: REJECTED`). Only if the Judge tries every boundary and confirms it's impossible does it return `VERDICT: STANDS`."*
+- *"Here's the catch with AI: when an AI agent gets stuck on a hard mutant, it loves to lazily claim 'Oh, that's an equivalent mutant!' just to finish early."*
+- *"So **Step 6 & 7** forbid the main agent from declaring a mutant equivalent on its own. It has to write a formal claim and spawn a **fresh Judge subagent** using [`references/judge.md`](.agents/skills/mutation-testing/references/judge.md)."*
+- *"That Judge subagent gets a clean context window — none of the main agent's excuses — and its **only** job is to prove the main agent wrong by finding a test input that kills the mutant (`VERDICT: REJECTED`). Only if the Judge tries every boundary and confirms it's impossible does it return `VERDICT: STANDS`."*
 
 ---
 
-#### Talking Point 5: What Even a 100% Mutation Score Cannot See (Pitest's Blind Spots)
-**DO:** Open [`.agents/skills/mutation-testing/references/gotchas.md`](.agents/skills/mutation-testing/references/gotchas.md).
+#### 7. Skill Step 8 & 9 — Approval Gate, Formatting & Blind Spots (`SKILL.md` lines 58–76)
+*(Optional: click briefly on [`.agents/skills/mutation-testing/references/gotchas.md`](.agents/skills/mutation-testing/references/gotchas.md))*
 
 **SAY:**
-- *"Finally, `gotchas.md` teaches the agent that even a **100% Pitest score** has blind spots. There are 2 big ones:"*
+- *"In **Step 8**, because Pitest can only exclude an entire method (not a single line), the skill tells the agent to leave verified equivalent mutants documented in the report rather than blinding Pitest to the whole method — and to never edit production code or Gradle exclusions without human approval."*
+- *"In **Step 9**, it formats the tests with `spotlessApply`, prints a concise before/after table, and calls out **what even a 100% Pitest score cannot see** from [`references/gotchas.md`](.agents/skills/mutation-testing/references/gotchas.md):"*
+  1. **Blind Spot 1 — Unreached caps (`Math.min`):**
+     - *"On [`TollPricingService.java` line 35](packages/app/payment/app/src/main/java/com/transurban/demo/payment/domain/service/TollPricingService.java#L35), we cap the discount at `$10.00` (`Math.min(rawDiscountCents, 1000)`). Pitest does not mutate the constant `1000`. If every test discount is under `$10.00`, Pitest still gives 100% — so `gotchas.md` tells the agent to manually test a trip that exceeds the `$10.00` cap."*
+  2. **Blind Spot 2 — Inside SQL queries, URLs, and String literals:**
+     - *"Pitest replaces a returned `String` with `""`, but it never edits characters inside a SQL query (`WHERE status = 'ACTIVE'`) or HTTP header string."*
 
-1. **Blind Spot 1 — Caps and constants that are never reached (`Math.min`):**
-   - *"Look at [`TollPricingService.java` line 35](packages/app/payment/app/src/main/java/com/transurban/demo/payment/domain/service/TollPricingService.java#L35):"*
-     ```java
-     int cappedDiscountCents = Math.min(rawDiscountCents, MAX_LOYALTY_DISCOUNT_CENTS); // capped at $10.00
-     ```
-   - *"Pitest does **not** change the number `1000` ($10.00), and it doesn't remove `Math.min`."*
-   - *"If all of your tests only use small tolls where the discount is $3.00, `Math.min` never kicks in — yet Pitest still gives that line a **100% score**!"*
-   - *"So `gotchas.md` tells the agent: whenever you see a cap or limit, manually write a test that goes **over** the cap (like a $75 heavy vehicle trip where 15% would be $11.25, proving it gets capped at $10.00)."*
+---
 
-2. **Blind Spot 2 — Inside SQL queries, URLs, and String literals:**
-   - *"Pitest will replace an entire returned String with `""` (empty string), but it **never changes the text inside a string**."*
-   - *"For example, in a database query or REST call:"*
-     ```java
-     String sql = "SELECT * FROM payments WHERE status = 'ACTIVE'";
-     ```
-   - *"Pitest won't mutate `'ACTIVE'` or test if your `WHERE` clause is right. So a 100% unit mutation score never replaces integration or contract tests."*
+#### 8. Skill Gotchas Section (`SKILL.md` lines 78–90)
+**SAY:**
+- *"Finally, look at the **Gotchas** at the bottom of `SKILL.md` — this is what stops AI reward-hacking: never touch Pitest/JaCoCo exclusions, never narrow the target scope between runs, and treat `src/main/java` as strictly read-only."*
 
 ---
 
