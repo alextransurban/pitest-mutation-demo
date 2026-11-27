@@ -278,31 +278,25 @@
 
     <!-- SLIDE 2 -->
     <section class="slide">
-      <div class="kicker">02 / The Problem</div>
-      <h1>100% line coverage only proves execution</h1>
-      <p class="lead">Coverage measures which lines ran during a test. It says nothing about whether the test checked the result.</p>
+      <div class="kicker">02 / The Problem Mutation Testing Solves</div>
+      <h1>Execution is not verification</h1>
+      <p class="lead">Code coverage only tells you a line of code ran during a test. Mutation testing tells you whether your tests actually notice when that code is broken.</p>
 
-      <div class="cols-2">
+      <div class="cols-3">
         <div>
-          <h2>JaCoCo line coverage (100%)</h2>
-          <p>The test runs at 8:00am and asserts <code>toll &gt; $10.00</code>:</p>
-          <div class="pre-block">
-            <span class="cov-green">if (isPeakHour(trip.hourOfDay())) {</span>
-            <span class="cov-green">  subtotal = subtotal + 250;</span>
-            <span class="cov-green">}</span>
-          </div>
-          <p>Every line ran. The coverage check passes.</p>
+          <div class="col-num">01</div>
+          <h2>The false confidence of 100%</h2>
+          <p>A test can execute every line of a method and assert nothing meaningful — passing every coverage gate while leaving business rules unprotected.</p>
         </div>
-
         <div>
-          <h2>Pitest mutation analysis (Survived)</h2>
-          <p>Pitest changes <code>+</code> to <code>-</code> and re-runs the test:</p>
-          <div class="pre-block">
-            <span class="cov-red">if (isPeakHour(trip.hourOfDay())) {</span>
-            <span class="cov-red">  subtotal = subtotal - 250;</span>
-            <span class="cov-green">}</span>
-          </div>
-          <p>Peak drivers get a discount instead of a surcharge — and the test still passes.</p>
+          <div class="col-num">02</div>
+          <h2>Fault injection</h2>
+          <p>Mutation testing deliberately introduces small bugs into your code — flipping conditions, boundaries, and math — to test the strength of your assertions.</p>
+        </div>
+        <div>
+          <div class="col-num">03</div>
+          <h2>What it catches</h2>
+          <p>Missing boundary checks, weak assertions like <code>isNotNull()</code>, swallowed side effects, and over-mocked collaborators that hide broken logic.</p>
         </div>
       </div>
     </section>

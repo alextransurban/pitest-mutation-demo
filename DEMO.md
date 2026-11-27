@@ -39,8 +39,9 @@ open -na "Google Chrome" --args --new-window \
 - **Slide 1 — Why Mutation Testing Matters Right Now:**
   - *"Before we jump into the code, why are we talking about mutation testing right now?"*
   - *"We're all using AI agents to write features and unit tests 10x faster. That's great for speed — but when the **same AI** writes both the production code and the unit test, who checks that the test actually works?"*
-- **Slide 2 — 100% Line Coverage Can Lie (press `→`):**
-  - *"Traditional coverage tools like JaCoCo only check if a line of code **ran**. AI agents love writing 'happy-path' tests that run every line to hit 100% coverage, while critical math and boundary bugs slip right through."*
+- **Slide 2 — Execution Is Not Verification (press `→`):**
+  - *"Code coverage only tells us that a line of code **ran** during a test. It doesn't tell us whether the test actually checked the result."*
+  - *"Mutation testing solves that problem by deliberately introducing small bugs into our code — flipping conditions, boundaries, and math — to prove our tests actually fail when the business logic breaks."*
 - **Slide 3 — How Pitest Tests Your Tests (press `→`):**
   - *"Mutation testing closes that gap. Pitest automatically injects small bugs ('mutants') into our bytecode and runs our tests. If a test fails, the mutant is **Killed**. If all tests still pass, the mutant **Survived** — exposing a hole in our tests. Let's see this live in code."*
 
@@ -223,16 +224,22 @@ Work through these 5 short talking points at a comfortable pace while the agent 
 
 ---
 
-### Step 6 — Show the finished agent report (1 minute)
+### Step 6 — Show the finished agent report & unit test changes (1–2 minutes)
 
-**DO:** Switch back to the agent chat panel once it finishes.
+**DO:**
+1. First, look at the agent chat panel once it finishes its report.
+2. Then open the Git diff (or click into [`TollPricingServiceTest.java`](packages/app/payment/app/src/test/java/com/transurban/demo/payment/domain/service/TollPricingServiceTest.java) and [`ProcessTollPaymentUseCaseTest.java`](packages/app/payment/app/src/test/java/com/transurban/demo/payment/application/usecase/ProcessTollPaymentUseCaseTest.java)) to show the audience the actual unit test changes:
+   ```bash
+   git --no-pager diff
+   ```
 
 **SAY:**
-- *"Now look at the agent's final report:"*
+- *"1. First, look at the agent's final report:"*
   - *"Our Pitest score jumped from **55.6% (15/27)** to **96.3% (26/27)**."*
-  - *"11 real bugs were killed by new `@ParameterizedTest`s and by un-mocking `TollPricingService`."*
-  - *"The 1 remaining survivor on `TollPricingService.java:54` was sent to the independent Judge subagent, which returned `VERDICT: STANDS`."*
-  - *"And per Step 8, instead of blindly excluding the whole `normalizeTagId` method, the agent asks us if we want to accept that 1 standing claim in the report."*
+  - *"The 1 remaining survivor on `TollPricingService.java:54` was sent to the independent Judge subagent, which returned `VERDICT: STANDS` — and instead of excluding the whole method, the agent asks us if we want to accept that 1 standing claim."*
+- *"2. Now let's look at the actual unit test changes the agent wrote:"*
+  - *"In [`TollPricingServiceTest.java`](packages/app/payment/app/src/test/java/com/transurban/demo/payment/domain/service/TollPricingServiceTest.java), it replaced the loose `isGreaterThan` and `isBetween` checks with `@ParameterizedTest` (`@CsvSource`) asserting **exact dollar amounts** across every boundary: hours 6, 7, 9, and 10, trip counts 19 and 20, all vehicle classes, and a high-value trip that hits the `$10.00` discount cap."*
+  - *"In [`ProcessTollPaymentUseCaseTest.java`](packages/app/payment/app/src/test/java/com/transurban/demo/payment/application/usecase/ProcessTollPaymentUseCaseTest.java), it removed `@Mock private TollPricingService`, wired up the **real** `TollPricingService` over the mocked ports, and verified that `PaymentAuditPort.recordHighValuePayment(...)` is called at `$50.00` and skipped at `$49.99`."*
 
 ---
 
