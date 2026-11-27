@@ -311,29 +311,68 @@
     <section class="slide">
       <div class="kicker">03 / Mechanism</div>
       <h1>How Pitest works</h1>
-      <p class="lead">Pitest modifies compiled Java bytecode in memory and runs only the unit tests that reach that line.</p>
+      <p class="lead" style="margin-bottom: 32px;">Pitest modifies compiled Java bytecode in memory and runs only the unit tests that reach that line.</p>
 
-      <div class="cols-4">
-        <div>
-          <div class="col-num">Step 1</div>
-          <h2>Mutate</h2>
-          <p>Change one operator in bytecode: <code>+</code> to <code>-</code>, <code>&gt;=</code> to <code>&gt;</code>, or remove a void call.</p>
-        </div>
-        <div>
-          <div class="col-num">Step 2</div>
-          <h2>Select</h2>
-          <p>Use line-level coverage data to pick only the tests that execute that instruction.</p>
-        </div>
-        <div>
-          <div class="col-num">Step 3</div>
-          <h2>Killed</h2>
-          <p>A unit test fails. The mutant is killed — your test caught the fault.</p>
-        </div>
-        <div>
-          <div class="col-num">Step 4</div>
-          <h2>Survived</h2>
-          <p>All unit tests pass. The mutant survived — exposing a missing assertion or boundary test.</p>
-        </div>
+      <div style="border-top: 1px solid var(--rule); padding-top: 32px;">
+        <svg viewBox="0 0 1040 300" width="100%" height="auto" role="img" aria-label="Pitest mutation testing flow diagram" style="display: block; font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#111111" />
+            </marker>
+            <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#166534" />
+            </marker>
+            <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#991b1b" />
+            </marker>
+          </defs>
+
+          <!-- Box 1: Original Bytecode -->
+          <rect x="4" y="90" width="210" height="120" fill="#ffffff" stroke="#111111" stroke-width="1.5" />
+          <text x="24" y="122" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13" fill="#57534e">01 / BYTECODE</text>
+          <text x="24" y="150" font-size="19" font-weight="600" fill="#111111">Compiled class</text>
+          <rect x="24" y="166" width="170" height="28" fill="#f5f5f4" />
+          <text x="34" y="185" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" fill="#111111">subtotal + 250</text>
+
+          <!-- Connector 1 -> 2 -->
+          <line x1="214" y1="150" x2="266" y2="150" stroke="#111111" stroke-width="1.5" marker-end="url(#arrow)" />
+
+          <!-- Box 2: Mutate -->
+          <rect x="274" y="90" width="225" height="120" fill="#ffffff" stroke="#111111" stroke-width="1.5" />
+          <text x="294" y="122" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13" fill="#57534e">02 / MUTATE</text>
+          <text x="294" y="150" font-size="19" font-weight="600" fill="#111111">Inject one fault</text>
+          <rect x="294" y="166" width="185" height="28" fill="#f5f5f4" />
+          <text x="304" y="185" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" fill="#111111">+ &rarr; -   &gt;= &rarr; &gt;</text>
+
+          <!-- Connector 2 -> 3 -->
+          <line x1="499" y1="150" x2="551" y2="150" stroke="#111111" stroke-width="1.5" marker-end="url(#arrow)" />
+
+          <!-- Box 3: Run Scoped Tests -->
+          <rect x="559" y="90" width="215" height="120" fill="#ffffff" stroke="#111111" stroke-width="1.5" />
+          <text x="579" y="122" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13" fill="#57534e">03 / EXECUTE</text>
+          <text x="579" y="150" font-size="19" font-weight="600" fill="#111111">Run scoped tests</text>
+          <text x="579" y="176" font-size="14.5" fill="#57534e">Only tests covering</text>
+          <text x="579" y="195" font-size="14.5" fill="#57534e">that line are run</text>
+
+          <!-- Branching paths from Box 3 to Killed (top) and Survived (bottom) -->
+          <path d="M 774 130 L 805 130 L 805 70 L 840 70" fill="none" stroke="#166534" stroke-width="1.5" marker-end="url(#arrow-green)" />
+          <text x="782" y="54" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="12.5" fill="#166534">Test fails</text>
+
+          <path d="M 774 170 L 805 170 L 805 230 L 840 230" fill="none" stroke="#991b1b" stroke-width="1.5" marker-end="url(#arrow-red)" />
+          <text x="782" y="256" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="12.5" fill="#991b1b">Tests pass</text>
+
+          <!-- Box 4a: Killed -->
+          <rect x="848" y="16" width="188" height="108" fill="#dcfce7" stroke="#166534" stroke-width="1.5" />
+          <text x="868" y="46" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13" font-weight="600" fill="#166534">KILLED</text>
+          <text x="868" y="74" font-size="18" font-weight="600" fill="#166534">Fault caught</text>
+          <text x="868" y="98" font-size="14" fill="#166534">Test suite works</text>
+
+          <!-- Box 4b: Survived -->
+          <rect x="848" y="176" width="188" height="108" fill="#fee2e2" stroke="#991b1b" stroke-width="1.5" />
+          <text x="868" y="206" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13" font-weight="600" fill="#991b1b">SURVIVED</text>
+          <text x="868" y="234" font-size="18" font-weight="600" fill="#991b1b">Fault missed</text>
+          <text x="868" y="258" font-size="14" fill="#991b1b">Missing test assertion</text>
+        </svg>
       </div>
     </section>
 
