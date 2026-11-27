@@ -7,7 +7,7 @@ This document defines the unit testing standards for the service, focusing on hi
 ## Coverage vs. Behavioral Confidence
 
 - **JaCoCo Line Coverage (`coverageThreshold=1.00`)**: Proves lines of code were executed during the test run.
-- **Pitest Mutation Testing (`:payment:pitest`)**: Proves tests actually fail when business rules, boundaries, math operations, or side effects are broken.
+- **Pitest Mutation Testing (`:payment:pitest`)**: Proves tests actually fail when business rules, boundaries, maths operations, or side effects are broken.
 
 ## Layer Rules
 

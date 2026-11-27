@@ -41,7 +41,7 @@ open -na "Google Chrome" --args --new-window \
   - *"We're all using AI agents to write features and unit tests 10x faster. That's great for speed, but when the **same AI** writes both the production code and the unit test, who checks that the test actually works?"*
 - **Slide 2: Execution Is Not Verification (press `→`):**
   - *"Code coverage only tells us that a line of code **ran** during a test. It doesn't tell us whether the test actually checked the result."*
-  - *"Mutation testing solves that problem by deliberately introducing small bugs into our code (flipping conditions, boundaries, and math) to prove our tests actually fail when the business logic breaks."*
+  - *"Mutation testing solves that problem by deliberately introducing small bugs into our code (flipping conditions, boundaries, and maths) to prove our tests actually fail when the business logic breaks."*
 - **Slide 3: How Pitest Tests Your Tests (press `→`):**
   - *"Mutation testing closes that gap. Pitest automatically injects small bugs ('mutants') into our bytecode and runs our tests. If a test fails, the mutant is **Killed**. If all tests still pass, the mutant **Survived**, exposing a hole in our tests. Let's see this live in code."*
 
@@ -98,7 +98,7 @@ open packages/app/payment/app/build/reports/pitest/index.html
 - *"If all unit tests still pass even when the code is broken, the mutant **Survived** (red). Every red line here is a real bug that our '100%-covered' tests completely missed."*
 
 **SAY (Point to 3 easy examples in the red report):**
-1. **Line 29 (`TollPricingService.java`): Math flipped (`+` became `-`):**
+1. **Line 29 (`TollPricingService.java`): Maths flipped (`+` became `-`):**
    - *"On line 29, Pitest changed `+ $2.50` peak surcharge to `- $2.50`, giving peak-hour drivers a discount instead of a surcharge! Why did the test pass? Because the test only checked that the toll was 'greater than $10', instead of checking the exact price."*
 2. **Line 36 (`TollPricingService.java`): Discount added instead of subtracted (`-` became `+`):**
    - *"On line 36, Pitest changed `- discount` to `+ discount`, charging loyal drivers 15% extra! And every boundary (`7am`, `9am`, `20 trips`) is red because the tests only checked middle numbers like 8am and 25 trips."*
@@ -257,7 +257,7 @@ Run mutation testing on :payment and kill any surviving mutants
 
 - **Slide 7: How We Use It Day-to-Day (press `→`):**
   - *"1. **Locally with AI:** Right after an AI agent writes code or tests, run the `mutation-testing` skill on the classes you touched before opening a PR."*
-  - *"2. **On High-Risk Code:** Skip DTOs and boilerplate. Target money math, pricing rules, auth checks, and state transitions."*
+  - *"2. **On High-Risk Code:** Skip DTOs and boilerplate. Target money maths, pricing rules, auth checks, and state transitions."*
   - *"3. **As a PR Gate:** Give reviewers and CI provable confidence that new tests actually catch bugs."*
 
 - **Slide 8: Questions & Contact (press `→`):**

@@ -2,7 +2,7 @@
 
 A standalone Spring Boot + Gradle repository built to demonstrate:
 
-1. **What mutation testing does**: How [Pitest](https://pitest.org/) injects bytecode mutations (conditional boundaries, math operators, negated conditions, removed void calls, and return values) and runs unit tests against each mutant.
+1. **What mutation testing does**: How [Pitest](https://pitest.org/) injects bytecode mutations (conditional boundaries, maths operators, negated conditions, removed void calls, and return values) and runs unit tests against each mutant.
 2. **The problem mutation testing solves ("The Coverage Lie")**: The starting test suite passes with **100% JaCoCo line coverage**, yet leaves critical pricing boundaries, discount caps, and high-value payment audits completely unprotected.
 3. **The `mutation-testing` Agent Skill**: Located at [`.agents/skills/mutation-testing/SKILL.md`](.agents/skills/mutation-testing/SKILL.md) (and symlinked under `.claude/skills/mutation-testing`), automating baseline flake checks, scoped Pitest runs, business-impact triage, outcome-focused test generation, and adversarial equivalent-mutant judging in a fresh subagent.
 
