@@ -255,6 +255,9 @@ Work through these 5 short talking points at a comfortable pace while the agent 
   - *"2. **On High-Risk Code:** Skip DTOs and boilerplate — target money math, pricing rules, auth checks, and state transitions."*
   - *"3. **As a PR Gate:** Give reviewers and CI provable confidence that new tests actually catch bugs."*
 
+- **Slide 8 — Questions & Contact (press `→`):**
+  - *"Thanks everyone — happy to take any questions!"*
+
 ---
 
 ## Backup Plan (If live Wi-Fi or AI is slow)
