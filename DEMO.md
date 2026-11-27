@@ -155,12 +155,13 @@ Run mutation testing on :payment and kill any surviving mutants
 
 ---
 
-#### 4. Skill Step 4 — Run Pitest & parse `mutations.xml` (`SKILL.md` line 28)
+#### 4. Skill Step 4 — Token-Friendly `.sh` Setup: Run Pitest & Parse `mutations.xml` (`SKILL.md` line 28)
 *(Optional: click briefly on [`.agents/skills/mutation-testing/scripts/mutation-testing.sh`](.agents/skills/mutation-testing/scripts/mutation-testing.sh))*
 
 **SAY:**
-- *"In **Step 4**, it runs [`scripts/mutation-testing.sh`](.agents/skills/mutation-testing/scripts/mutation-testing.sh)."*
-- *"Instead of dumping a huge HTML or XML file into the LLM's context window, a small inline Python script parses `mutations.xml`, prints only the `SURVIVED` and `NO_COVERAGE` mutants, and deletes `build/reports/pitest/` so our git working tree stays clean."*
+- *"In **Step 4**, it runs [`scripts/mutation-testing.sh`](.agents/skills/mutation-testing/scripts/mutation-testing.sh) — and notice why we use `.sh` scripts here: **it is deliberately set up to be token-friendly**."*
+- *"If an AI agent reads Pitest's raw HTML reports or a massive `mutations.xml` file directly, it burns thousands of context-window tokens on killed mutants and HTML boilerplate."*
+- *"Instead, `mutation-testing.sh` handles the Gradle flags deterministically, uses a tiny inline Python parser to strip out all the noise, prints **only** a one-line summary plus the `SURVIVED` and `NO_COVERAGE` mutants, and deletes `build/reports/pitest/` so the working tree stays clean."*
 
 ---
 
