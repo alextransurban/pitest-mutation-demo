@@ -34,13 +34,15 @@ open -na "Google Chrome" --args --new-window \
 
 ## Part 0: Opening Context — Why Does This Matter Right Now? (1 minute)
 
-**DO:** Show **Tab 1 (`1. Why Now?`)** of [`docs/infographic.html`](docs/infographic.html) in your browser.
+**DO:** Show [`docs/infographic.html`](docs/infographic.html) in your browser and step through **Slides 1, 2, and 3** using the Right Arrow key (`→`):
 
-**SAY:**
-- *"Before we jump into the code, why are we talking about mutation testing right now?"*
-- *"1. **AI is writing more of our code and tests:** We're all using AI agents to write features and unit tests 10x faster. That's great for speed — but when the **same AI** writes both the production code and the unit test, who checks that the test actually works?"*
-- *"2. **100% Line Coverage is easily fooled:** Traditional coverage tools like JaCoCo only check if a line of code **ran**. AI agents love writing 'happy-path' tests that run every line to hit 100% coverage, but only assert `result != null`."*
-- *"3. **Confidence in AI-generated code:** Mutation testing closes that gap. It automatically injects small bugs into our code to prove our unit tests **actually fail** when the business logic breaks."*
+- **Slide 1 — Why Mutation Testing Matters Right Now:**
+  - *"Before we jump into the code, why are we talking about mutation testing right now?"*
+  - *"We're all using AI agents to write features and unit tests 10x faster. That's great for speed — but when the **same AI** writes both the production code and the unit test, who checks that the test actually works?"*
+- **Slide 2 — 100% Line Coverage Can Lie (press `→`):**
+  - *"Traditional coverage tools like JaCoCo only check if a line of code **ran**. AI agents love writing 'happy-path' tests that run every line to hit 100% coverage, while critical math and boundary bugs slip right through."*
+- **Slide 3 — How Pitest Tests Your Tests (press `→`):**
+  - *"Mutation testing closes that gap. Pitest automatically injects small bugs ('mutants') into our bytecode and runs our tests. If a test fails, the mutant is **Killed**. If all tests still pass, the mutant **Survived** — exposing a hole in our tests. Let's see this live in code."*
 
 ---
 
@@ -236,27 +238,22 @@ Work through these 5 short talking points at a comfortable pace while the agent 
 
 ## Part 4: Wrapping Up — Other Languages, CI Gates & How We Use It (1–2 minutes)
 
-**DO:** Switch back to your browser and click **Tab 2 (`2. Ecosystem, CI Gates & Rollout`)** (or press the Right Arrow key `→`) on [`docs/infographic.html`](docs/infographic.html).
+**DO:** Switch back to [`docs/infographic.html`](docs/infographic.html) in your browser and step through **Slides 4, 5, and 6** using the Right Arrow key (`→`):
 
-**SAY:**
-- *"To wrap up — how does this fit beyond Java, and how do we actually use it day-to-day?"*
+- **Slide 4 — Mutation Testing Across Languages:**
+  - *"Mutation testing isn't just for Java:"*
+    - *"In **Java & Kotlin**, we use **Pitest** (and **ArcMutate**)."*
+    - *"In **TypeScript & JavaScript** (like our AWS CDK infra, Node Lambdas, and React apps), the standard tool is **StrykerJS**."*
+    - *"In **Python**, there is **mutmut**; in **Go**, **Gremlins**; and in **.NET**, **Stryker.NET** — and this exact same AI skill pattern works across all of them."*
 
-1. **Support in Other Languages:**
-   - *"Mutation testing isn't just for Java:"*
-     - *"In **Java & Kotlin**, we use **Pitest** (and **ArcMutate** for advanced Spring/Kotlin & PR integrations)."*
-     - *"In **TypeScript & JavaScript** (like our AWS CDK infra, Node Lambdas, and React apps), the standard tool is **StrykerJS**."*
-     - *"In **Python**, there is **mutmut** and **Cosmic Ray**; in **Go**, **Gremlins**; and in **.NET**, **Stryker.NET**."*
-     - *"The exact same agent skill pattern we showed today works across all of them."*
+- **Slide 5 — Fast CI Feedback Without Slowing Builds (press `→`):**
+  - *"A common question is: 'Doesn't mutation testing slow down CI?' Only if you mutate the whole repo on every push — which you should **never** do."*
+  - *"Instead, we keep `:pitest` separate from `./gradlew check` and only mutate **what changed in the PR** — using `-PpitestTargetClasses` or **ArcMutate's Git/PR plugin**, which mutates only the modified diff lines in a few seconds and posts inline PR comments."*
 
-2. **CI Plugins & PR Gates (Keeping Builds Fast):**
-   - *"A common question is: 'Doesn't mutation testing slow down CI?' Only if you mutate the entire repository on every push — which you should **never** do."*
-   - *"Instead, we keep `:pitest` separate from `./gradlew check` and run it **incrementally on PR diffs**:"*
-     - *"With Pitest's `-PpitestTargetClasses` (or **ArcMutate's Git/PR plugin** and Stryker's `--incremental` mode), CI only mutates the classes or lines modified in that PR — which takes just a few seconds and can even post surviving mutants as inline PR comments."*
-
-3. **How We Use It Day-to-Day:**
-   - *"First, **in our local AI workflow**: right after an AI agent writes a feature or unit tests, run the `mutation-testing` skill on the classes you touched before opening a PR."*
-   - *"Second, **focus on high-blast-radius code**: we don't need to boil the ocean on legacy boilerplate or DTOs. Use it where bugs hurt most — money math, pricing rules, auth checks, and state transitions."*
-   - *"Third, **as a PR confidence gate**: proving that new code and AI-written tests actually catch bugs before we merge."*
+- **Slide 6 — How We Use It Day-to-Day (press `→`):**
+  - *"1. **Locally with AI:** Right after an AI agent writes code or tests, run the `mutation-testing` skill on the classes you touched before opening a PR."*
+  - *"2. **On High-Risk Code:** Skip DTOs and boilerplate — target money math, pricing rules, auth checks, and state transitions."*
+  - *"3. **As a PR Gate:** Give reviewers and CI provable confidence that new tests actually catch bugs."*
 
 ---
 
