@@ -241,7 +241,7 @@
     <nav class="nav-links">
       <button class="nav-link active" onclick="showSlide(0)">1. Context</button>
       <button class="nav-link" onclick="showSlide(1)">2. Coverage vs. Mutation</button>
-      <button class="nav-link" onclick="showSlide(2)">3. How Pitest Works</button>
+      <button class="nav-link" onclick="showSlide(2)">3. How It Works</button>
       <button class="nav-link" onclick="showSlide(3)">4. Demo</button>
       <button class="nav-link" onclick="showSlide(4)">5. Languages</button>
       <button class="nav-link" onclick="showSlide(5)">6. CI &amp; PRs</button>
@@ -302,13 +302,13 @@
     </section>
 
     <!-- SLIDE 3 -->
-    <section class="slide">
+    <section class="slide" style="margin-top: 96px;">
       <div class="kicker">03 / Mechanism</div>
-      <h1>How Pitest works</h1>
-      <p class="lead" style="margin-bottom: 32px;">Pitest modifies compiled Java bytecode in memory and runs only the unit tests that reach that line.</p>
+      <h1>How it works</h1>
+      <p class="lead" style="margin-bottom: 32px;">A mutation tool changes your code in memory and runs only the unit tests that reach that line.</p>
 
       <div style="border-top: 1px solid var(--rule); padding-top: 32px;">
-        <svg viewBox="0 0 1040 300" width="100%" height="auto" role="img" aria-label="Pitest mutation testing flow diagram" style="display: block; font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;">
+        <svg viewBox="0 10 1040 280" width="100%" height="auto" role="img" aria-label="Mutation testing flow diagram" style="display: block; font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#111111" />
@@ -321,10 +321,10 @@
             </marker>
           </defs>
 
-          <!-- Box 1: Original Bytecode -->
+          <!-- Box 1: Original Code -->
           <rect x="4" y="90" width="195" height="120" fill="#ffffff" stroke="#111111" stroke-width="1.5" />
-          <text x="24" y="122" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13" fill="#57534e">01 / BYTECODE</text>
-          <text x="24" y="150" font-size="19" font-weight="600" fill="#111111">Compiled class</text>
+          <text x="24" y="122" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13" fill="#57534e">01 / ORIGINAL</text>
+          <text x="24" y="150" font-size="19" font-weight="600" fill="#111111">Original code</text>
           <rect x="24" y="166" width="155" height="28" fill="#f5f5f4" />
           <text x="34" y="185" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" fill="#111111">subtotal + 250</text>
 
